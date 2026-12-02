@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Analysis | 11013 Suspense Dr, Winter Garden, FL 34787</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0C1D2F;--navy2:#1B3250;--gold:#C9A24B;--ink:#1d2430;--muted:#5d6775;--line:#e3e6ea;--bg:#f6f4ef;--card:#fff;--good:#2E7D4F;--warn:#B7791F;--bad:#B23B3B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:15px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 60px}
+header.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:48px 0 40px;border-bottom:4px solid var(--gold)}
+.hero .wrap{padding-bottom:0}
+.eyebrow{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:600}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:40px;line-height:1.15;margin:10px 0 6px}
+.hero p{margin:4px 0;color:#d6dce5}
+.meta{display:flex;flex-wrap:wrap;gap:28px;margin-top:22px;font-size:13px;color:#c3cad5}
+.meta b{display:block;color:#fff;font-size:15px;font-weight:600}
+section{background:var(--card);border-radius:14px;padding:30px 32px;margin-top:24px;box-shadow:0 1px 3px rgba(12,29,47,.06)}
+h2{font-family:"Playfair Display",Georgia,serif;color:var(--navy);font-size:26px;margin:0 0 6px}
+h2 small{display:block;font-family:Poppins,sans-serif;font-size:13px;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:4px}
+h3{color:var(--navy);font-size:17px;margin:22px 0 8px}
+.lead{color:var(--muted);margin-top:0}
+.rec{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fbfaf7}
+.tile .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.tile .v{font-size:26px;font-weight:700;color:var(--navy);line-height:1.2;margin-top:4px}
+.tile .s{font-size:12.5px;color:var(--muted);margin-top:4px}
+.tile.hl{background:var(--navy);border-color:var(--navy)}
+.tile.hl .k{color:var(--gold)}.tile.hl .v{color:#fff}.tile.hl .s{color:#c3cad5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+ul.clean{padding-left:18px;margin:6px 0}ul.clean li{margin:5px 0}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:14px}
+.facts div{padding:11px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);font-size:14px}
+.facts div span{display:block;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.plus{color:var(--good);font-weight:600}.minus{color:var(--warn);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:9px 6px;font-size:11.5px}
+td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:hover{background:#f8f6f0}
+td.addr{font-weight:600;white-space:nowrap}td.note{color:var(--muted);font-size:11.5px;min-width:150px}
+.scroll{overflow-x:auto;margin-top:14px}
+.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
+.tag.sold{background:var(--navy);color:#fff}.tag.pend{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}.tag.act{background:#e7e9ec;color:#3b4552}
+tr.subject td{background:#fbf6e9;font-weight:600}
+.adj td:not(:first-child),.adj th:not(:first-child){text-align:right}
+.adj tr.total td{background:#fbf6e9;font-weight:700;color:var(--navy)}
+.chart svg{width:100%;height:auto;display:block;margin-top:10px}
+.chart .grid{stroke:#e8eaee;stroke-width:1}
+.chart .ax{fill:#6b7380;font-size:11px;font-family:Poppins,sans-serif}
+.chart .lbl{fill:#2a3240;font-size:12px;font-family:Poppins,sans-serif}
+.chart .lbl.gold{fill:#8a6a1f;font-weight:600}
+.chart .val{fill:#2a3240;font-size:12px;font-family:Poppins,sans-serif;font-weight:600}
+.chart g.bar:hover path{opacity:.8}.chart g.dot:hover circle,.chart g.dot:hover rect{stroke:var(--gold)}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.callout{border-left:4px solid var(--gold);background:#fbf6e9;padding:14px 18px;border-radius:0 10px 10px 0;margin-top:16px}
+.scen td:nth-child(2),.scen td:nth-child(3){white-space:nowrap}
+.scen tr.best td{background:#fbf6e9}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;font-weight:600}
+.pill.g{background:#e3f1e8;color:var(--good)}.pill.y{background:#fbf0dc;color:var(--warn)}.pill.r{background:#f6e3e3;color:var(--bad)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.opt{border:1px solid var(--line);border-radius:12px;padding:18px}
+.opt h4{margin:0 0 4px;color:var(--navy);font-size:15.5px}
+.opt .tagline{font-size:12px;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.opt.star{border:2px solid var(--gold)}
+.vs td{padding:12px 10px;font-size:14px}.vs td:first-child{color:var(--muted);font-weight:500;width:26%}.vs td:nth-child(2),.vs td:nth-child(3){width:37%}.vs th{font-size:13px;padding:11px 10px}
+.vs .big{font-size:24px;color:var(--navy)}.vs .sm{color:var(--muted);font-size:12px}
+.vs th:nth-child(2){background:var(--navy)}.vs th:nth-child(3){background:var(--navy2)}
+.net td:last-child,.net th:last-child,.net td:nth-child(2),.net th:nth-child(2){text-align:right}
+.net tr.sub td{font-weight:600;background:#f6f4ef}
+.net tr.total td{font-weight:700;color:var(--navy);border-top:2px solid var(--navy)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0 0}
+.steps li{counter-increment:s;position:relative;padding:8px 0 8px 44px;border-bottom:1px dashed var(--line)}
+.steps li:before{content:counter(s);position:absolute;left:0;top:7px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:600;text-align:center;line-height:30px;font-size:13px}
+footer.contact{margin-top:28px;background:var(--navy);color:#fff;border-radius:14px;padding:26px 32px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+footer.contact .bar{width:2px;height:64px;background:var(--gold)}
+footer.contact .nm{font-size:20px;font-weight:700}
+footer.contact .ti{color:var(--gold);font-size:13.5px}
+footer.contact .ph{font-size:14px}
+footer.contact .br{color:#9aa6b6;font-size:12px}
+.disc{font-size:11px;color:var(--muted);margin-top:16px;line-height:1.5}
+@media (max-width:820px){.rec,.opts{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}h1{font-size:30px}section{padding:22px 18px}}
+@media print{body{background:#fff}section{box-shadow:none;border:1px solid var(--line);break-inside:avoid}header.hero,footer.contact,th,.tile.hl{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <div class="eyebrow">Sales Analysis &amp; Pricing Recommendation</div>
+  <h1>11013 Suspense Drive</h1>
+  <p>Winter Garden, FL 34787 &nbsp;|&nbsp; Storey Grove &nbsp;|&nbsp; 3 Bed, 2.5 Bath Townhome &nbsp;|&nbsp; 1,755 Sq Ft</p>
+  <div class="meta">
+   <div>Prepared for<b>Catherine &amp; Ryan Shinault</b></div>
+   <div>Prepared by<b>Rebeca Lima, Realtor&reg;</b></div>
+   <div>Data source<b>Stellar MLS, last 180 days</b></div>
+   <div>Date<b>December 2, 2026</b></div>
+  </div>
+ </div>
+</header>
+
+<div class="wrap">
+
+<section>
+ <h2><small>The Bottom Line</small>Recommended Pricing Strategy</h2>
+ <p class="lead">Based on every Storey Grove townhome that sold, went under contract, or is currently for sale over the last 180 days, here is where your home fits in today's market.</p>
+ <div class="scroll">
+ <table class="vs">
+  <thead><tr><th></th><th>Sold vacant (lease released)</th><th>Sold with tenant in place</th></tr></thead>
+  <tbody>
+   <tr><td>Recommended list price</td><td><b class="big">$419,900</b><br><span class="sm">$239 per sq ft</span></td><td><b class="big">$414,900</b><br><span class="sm">$236 per sq ft</span></td></tr>
+   <tr><td>Expected sale price</td><td><b>$414,000 to $419,000</b></td><td><b>$405,000 to $410,000</b></td></tr>
+   <tr><td>Expected time to contract</td><td><b>15 to 30 days</b></td><td><b>30 to 60 days</b></td></tr>
+   <tr><td>List to closing</td><td>45 to 75 days</td><td>60 to 105 days</td></tr>
+   <tr><td>Who can buy</td><td>Everyone: owner-occupants (FHA, VA, conventional), investors and cash buyers</td><td>Mainly investors and cash buyers</td></tr>
+  </tbody>
+ </table>
+ </div>
+ <div class="callout"><b>Why these prices:</b> The two 3 bedroom townhomes that closed in Storey Grove sold at $236 to $239 per sq ft. Applied to your 1,755 sq ft, that points to roughly $414,000 to $419,000. Your home is the largest 3 bedroom floor plan in the neighborhood and one of the newest, which supports the top of that range when buyers can see it at its best and move in right away. With a tenant in place, buyers can't occupy the home until October 2027 and inherit an existing lease, so investors typically pay a few thousand dollars less. Homes here are closing at about 95.5% of list price, so both list prices leave room for normal negotiation while staying inside the price band where buyers are actually writing contracts.</div>
+</section>
+
+<section>
+ <h2><small>Your Home</small>Property at a Glance</h2>
+ <div class="facts">
+  <div><span>Floor plan</span>Lennar "Landcaster"</div>
+  <div><span>Bed / Bath</span>3 bedrooms, 2.5 baths</div>
+  <div><span>Heated area</span>1,755 sq ft (2,155 total)</div>
+  <div><span>Year built</span>2024, purchased new from Lennar</div>
+  <div><span>Homesite</span>0.12 acre (5,227 sq ft)</div>
+  <div><span>Garage</span>2 car, rear load</div>
+  <div><span>Outdoor</span>Screened 16x20 patio, fenced</div>
+  <div><span>HOA</span>$253/mo (pool, exterior, grounds)</div>
+  <div><span>Occupancy</span>Tenant, lease through Oct 2027</div>
+  <div><span>CDD</span>None</div>
+  <div><span>Flood zone</span>X (minimal risk)</div>
+  <div><span>Schools</span>Water Spring Elem/Middle, Horizon High</div>
+ </div>
+ <div class="grid2" style="margin-top:18px">
+  <div>
+   <h3>What works in your favor</h3>
+   <ul class="clean">
+    <li><span class="plus">Largest 3 bedroom plan</span> in the comparison set (1,755 sq ft vs. 1,628 to 1,717)</li>
+    <li><span class="plus">Newest construction:</span> purchased new in 2024, so roof, A/C and appliances are nearly new</li>
+    <li><span class="plus">Bigger homesite:</span> 0.12 acre ties for the largest lot among recent sales</li>
+    <li><span class="plus">Screened, fenced patio</span> and 2 car garage, features buyers here pay for</li>
+    <li><span class="plus">Lower HOA</span> than several competing listings ($253 vs. $268)</li>
+    <li>No CDD fee, flood zone X, top rated in-community schools</li>
+   </ul>
+  </div>
+  <div>
+   <h3>What buyers will weigh</h3>
+   <ul class="clean">
+    <li><span class="minus">Tenant in place until Oct 2027.</span> Most owner-occupant loans require the buyer to move in within 60 days, so the buyer pool is mainly investors and cash buyers unless the lease is resolved.</li>
+    <li><span class="minus">Carpet in the living and dining rooms.</span> Most competing homes have tile across the entire first floor.</li>
+    <li><span class="minus">Showings need 24 hour notice</span> and tenant cooperation, which can slow momentum.</li>
+    <li>Builder standard finishes with no added upgrades to market.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2><small>Storey Grove Market</small>Neighborhood Snapshot, Last 180 Days</h2>
+ <div class="rec">
+  <div class="tile"><div class="k">Sold</div><div class="v">4</div><div class="s">$385K to $420K, median $410K</div></div>
+  <div class="tile"><div class="k">Pending</div><div class="v">5</div><div class="s">Listed $369.9K to $420K</div></div>
+  <div class="tile"><div class="k">Active</div><div class="v">4</div><div class="s">Listed $410K to $445K, avg 89 days</div></div>
+  <div class="tile"><div class="k">Sale to list price</div><div class="v">95.5%</div><div class="s">Average for closed sales</div></div>
+ </div>
+ <div class="grid2" style="margin-top:16px">
+  <div>
+   <h3>What the numbers tell us</h3>
+   <ul class="clean">
+    <li><b>Buyers are active again.</b> 8 contracts were written in the last 6 months, and 6 of them happened since mid October. That is about 3 months of supply overall, and closer to 1.5 months at the recent pace.</li>
+    <li><b>Price drives the outcome.</b> Every home under contract today got there at $420,000 or less. All 4 unsold listings are asking $410,000 to $445,000 and have been sitting 67 to 138 days.</li>
+    <li><b>Cash is common.</b> 3 of the 4 closed sales were cash purchases, which is good news for selling with a tenant in place.</li>
+   </ul>
+  </div>
+  <div>
+   <h3>The competition you would face</h3>
+   <ul class="clean">
+    <li><b>10648 Words Dr</b> (1,636 sq ft, 2023) at $409,997 and now offering $10,000 in buyer closing costs, still no contract after 67 days.</li>
+    <li><b>15066 Book Club Rd</b> (1,717 sq ft, 2020) at $425,000, 138 days on market.</li>
+    <li><b>11367 Great Rock St</b> (1,717 sq ft, tenant occupied) at $445,000, 83 days on market.</li>
+    <li>Your home offers more space and a newer build than all three, so at $419,900 it should stand out as the better value.</li>
+   </ul>
+  </div>
+ </div>
+ <h3>Where 3 bedroom townhomes are trading</h3>
+ <div class="legend"><span><i style="background:#0C1D2F;border-radius:50%"></i>Sold</span><span><i style="background:#fff;border:2px solid #0C1D2F;border-radius:50%"></i>Pending</span><span><i style="background:#8A93A0"></i>Active (unsold)</span><span><i style="background:#C9A24B;opacity:.35"></i>Your home's target zone</span></div>
+ <div class="chart"><svg viewBox="0 0 760 210" role="img" aria-label="3 bedroom price ladder"><rect x="431.1111111111111" y="20" width="71.5" height="140" fill="#C9A24B" opacity=".18"/><text x="466.8611111111111" y="14" text-anchor="middle" class="lbl gold">Subject target zone</text><line x1="70.0" x2="70.0" y1="20" y2="160" class="grid"/><text x="70.0" y="178" text-anchor="middle" class="ax">$360k</text><line x1="142.22222222222223" x2="142.22222222222223" y1="20" y2="160" class="grid"/><text x="142.22222222222223" y="178" text-anchor="middle" class="ax">$370k</text><line x1="214.44444444444446" x2="214.44444444444446" y1="20" y2="160" class="grid"/><text x="214.44444444444446" y="178" text-anchor="middle" class="ax">$380k</text><line x1="286.66666666666663" x2="286.66666666666663" y1="20" y2="160" class="grid"/><text x="286.66666666666663" y="178" text-anchor="middle" class="ax">$390k</text><line x1="358.8888888888889" x2="358.8888888888889" y1="20" y2="160" class="grid"/><text x="358.8888888888889" y="178" text-anchor="middle" class="ax">$400k</text><line x1="431.1111111111111" x2="431.1111111111111" y1="20" y2="160" class="grid"/><text x="431.1111111111111" y="178" text-anchor="middle" class="ax">$410k</text><line x1="503.3333333333333" x2="503.3333333333333" y1="20" y2="160" class="grid"/><text x="503.3333333333333" y="178" text-anchor="middle" class="ax">$420k</text><line x1="575.5555555555555" x2="575.5555555555555" y1="20" y2="160" class="grid"/><text x="575.5555555555555" y="178" text-anchor="middle" class="ax">$430k</text><line x1="647.7777777777778" x2="647.7777777777778" y1="20" y2="160" class="grid"/><text x="647.7777777777778" y="178" text-anchor="middle" class="ax">$440k</text><line x1="720.0" x2="720.0" y1="20" y2="160" class="grid"/><text x="720.0" y="178" text-anchor="middle" class="ax">$450k</text><text x="64" y="54" text-anchor="end" class="ax">Sold</text><text x="64" y="99" text-anchor="end" class="ax">Pending</text><text x="64" y="144" text-anchor="end" class="ax">Active</text><g class="dot"><title>14017 Title Way: sold $410,000 (1,717 sf, $239/sf, 6 days)</title><circle cx="431.1111111111111" cy="50" r="14" fill="transparent"/><circle cx="431.1111111111111" cy="50" r="7" fill="#0C1D2F" stroke="#fff" stroke-width="2"/></g><g class="dot"><title>14095 Title Way: sold $385,000 (1,628 sf, $236/sf, 180 days)</title><circle cx="250.55555555555554" cy="50" r="14" fill="transparent"/><circle cx="250.55555555555554" cy="50" r="7" fill="#0C1D2F" stroke="#fff" stroke-width="2"/></g><g class="dot"><title>11120 Suspense Dr: pending at $369,900 (1,636 sf, $226/sf, 55 days)</title><circle cx="141.5" cy="95" r="14" fill="transparent"/><circle cx="141.5" cy="95" r="6.5" fill="#fff" stroke="#0C1D2F" stroke-width="2.5"/></g><g class="dot"><title>11025 Suspense Dr: pending at $404,000 (1,636 sf, $247/sf, 145 days)</title><circle cx="387.77777777777777" cy="95" r="14" fill="transparent"/><circle cx="387.77777777777777" cy="95" r="6.5" fill="#fff" stroke="#0C1D2F" stroke-width="2.5"/></g><g class="dot"><title>10540 Tribute Dr: pending at $419,000 (1,636 sf, $256/sf, 389 days)</title><circle cx="496.1111111111111" cy="95" r="14" fill="transparent"/><circle cx="496.1111111111111" cy="95" r="6.5" fill="#fff" stroke="#0C1D2F" stroke-width="2.5"/></g><g class="dot"><title>10534 Tribute Dr: pending at $419,000 (1,636 sf, $256/sf, 408 days)</title><circle cx="496.1111111111111" cy="95" r="14" fill="transparent"/><circle cx="496.1111111111111" cy="95" r="6.5" fill="#fff" stroke="#0C1D2F" stroke-width="2.5"/></g><g class="dot"><title>10648 Words Dr: active at $409,997 (1,636 sf, $251/sf, 67 days)</title><circle cx="431.08944444444444" cy="140" r="14" fill="transparent"/><rect x="424.58944444444444" y="133.5" width="13" height="13" rx="2" fill="#8A93A0" stroke="#fff" stroke-width="2"/></g><g class="dot"><title>15066 Book Club Rd: active at $425,000 (1,717 sf, $248/sf, 138 days)</title><circle cx="539.4444444444445" cy="140" r="14" fill="transparent"/><rect x="532.9444444444445" y="133.5" width="13" height="13" rx="2" fill="#8A93A0" stroke="#fff" stroke-width="2"/></g><g class="dot"><title>11367 Great Rock St: active at $445,000 (1,717 sf, $259/sf, 83 days)</title><circle cx="683.8888888888889" cy="140" r="14" fill="transparent"/><rect x="677.3888888888889" y="133.5" width="13" height="13" rx="2" fill="#8A93A0" stroke="#fff" stroke-width="2"/></g><text x="395.0" y="206" text-anchor="middle" class="ax">Sale price (sold) or current list price (pending, active). 3 bedroom townhomes only. Hover a dot for details.</text></svg></div>
+</section>
+
+<section>
+ <h2><small>The Data</small>All Storey Grove Townhome Activity, Last 180 Days</h2>
+ <p class="lead">Price per sq ft uses the sale price for closed homes and the current list price for pending and active homes. Days = days from listing to contract (or days on market for active homes).</p>
+ <div class="scroll">
+ <table>
+  <thead><tr><th>Status</th><th>Address</th><th>Bed/Bath</th><th>Sq Ft</th><th>Built</th><th>Acres</th><th>Garage</th><th>Original</th><th>Final List</th><th>Sold</th><th>$/Sq Ft</th><th>Days</th><th>Occupied</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr class="subject"><td><span class="tag" style="background:var(--gold);color:#fff">Subject</span></td><td class="addr">11013 Suspense Dr</td><td>3/2.5</td><td>1,755</td><td>2024</td><td>0.12</td><td>2 rear</td><td colspan="3">Recommended list: $419,900 vacant / $414,900 tenant occupied</td><td>$239</td><td></td><td>Tenant</td><td class="note">Screened, fenced patio. Lease through Oct 2027.</td></tr>
+  <tr><td><span class="tag sold">Sold</span></td><td class="addr">14017 Title Way</td><td>3/2.5</td><td>1,717</td><td>2020</td><td>0.12</td><td>2 det.</td><td>$429,900</td><td>$429,900</td><td><b>$410,000</b></td><td>$239</td><td>6</td><td>Vacant</td><td class="note">Corner unit, pond and fireworks views, remodeled primary shower, tile 1st floor. Cash.</td></tr>
+<tr><td><span class="tag sold">Sold</span></td><td class="addr">14095 Title Way</td><td>3/2.5</td><td>1,628</td><td>2020</td><td>0.08</td><td>2 att.</td><td>$340,000</td><td>$399,000</td><td><b>$385,000</b></td><td>$236</td><td>180</td><td>Owner</td><td class="note">Tile throughout, fenced courtyard with canopy. Cash.</td></tr>
+<tr><td><span class="tag sold">Sold</span></td><td class="addr">10607 Words Dr</td><td>4/2.5</td><td>1,992</td><td>2023</td><td>0.07</td><td>2 att.</td><td>$434,900</td><td>$434,900</td><td><b>$410,000</b></td><td>$206</td><td>48</td><td>Owner</td><td class="note">4BR, 1st floor primary, loft. Cash, $600 seller credit.</td></tr>
+<tr><td><span class="tag sold">Sold</span></td><td class="addr">13946 Title Way</td><td>4/2.5</td><td>1,992</td><td>2023</td><td>0.07</td><td>2 det.</td><td>$438,000</td><td>$438,000</td><td><b>$420,000</b></td><td>$211</td><td>61</td><td>Vacant</td><td class="note">4BR, 1st floor primary, paved yard. Conventional, $1,000 credit.</td></tr>
+<tr><td><span class="tag pend">Pending</span></td><td class="addr">11120 Suspense Dr</td><td>3/2.5</td><td>1,636</td><td>2018</td><td>0.07</td><td>2 det.</td><td>$409,900</td><td>$369,900</td><td><b></b></td><td>$226</td><td>55</td><td>Owner</td><td class="note">Same phase as subject. Cut $40,000 before going under contract.</td></tr>
+<tr><td><span class="tag pend">Pending</span></td><td class="addr">11025 Suspense Dr</td><td>3/2.5</td><td>1,636</td><td>2017</td><td>0.07</td><td>2 det.</td><td>$435,000</td><td>$404,000</td><td><b></b></td><td>$247</td><td>145</td><td>Owner</td><td class="note">Same phase as subject. Cut $31,000 over 5 months.</td></tr>
+<tr><td><span class="tag pend">Pending</span></td><td class="addr">10540 Tribute Dr</td><td>3/2.5</td><td>1,636</td><td>2023</td><td>0.07</td><td>1 det.</td><td>$435,000</td><td>$419,000</td><td><b></b></td><td>$256</td><td>389</td><td>Tenant</td><td class="note">Tenant-occupied ($2,600/mo, month to month). Over a year on market.</td></tr>
+<tr><td><span class="tag pend">Pending</span></td><td class="addr">10534 Tribute Dr</td><td>3/2.5</td><td>1,636</td><td>2023</td><td>0.07</td><td>1 det.</td><td>$435,000</td><td>$419,000</td><td><b></b></td><td>$256</td><td>408</td><td>Tenant</td><td class="note">Tenant-occupied ($2,500/mo). Over a year on market.</td></tr>
+<tr><td><span class="tag pend">Pending</span></td><td class="addr">10606 Words Dr</td><td>4/2.5</td><td>1,863</td><td>2023</td><td>0.10</td><td>2 det.</td><td>$435,000</td><td>$420,000</td><td><b></b></td><td>$225</td><td>17</td><td>Tenant</td><td class="note">4BR investor sale, lease through 3/2027 conveys with sale.</td></tr>
+<tr><td><span class="tag act">Active</span></td><td class="addr">10648 Words Dr</td><td>3/2.5</td><td>1,636</td><td>2023</td><td>0.07</td><td>2 det.</td><td>$419,999</td><td>$409,997</td><td><b></b></td><td>$251</td><td>67</td><td>Owner</td><td class="note">Now offering $10,000 toward buyer closing costs.</td></tr>
+<tr><td><span class="tag act">Active</span></td><td class="addr">15066 Book Club Rd</td><td>3/2.5</td><td>1,717</td><td>2020</td><td>0.09</td><td>2 det.</td><td>$410,000</td><td>$425,000</td><td><b></b></td><td>$248</td><td>138</td><td>Owner</td><td class="note">138 days, no contract.</td></tr>
+<tr><td><span class="tag act">Active</span></td><td class="addr">10624 Words Dr</td><td>4/2.5</td><td>1,992</td><td>2023</td><td>0.09</td><td>2 att.</td><td>$445,000</td><td>$445,000</td><td><b></b></td><td>$223</td><td>68</td><td>Owner</td><td class="note">4BR, seller advertises motivation.</td></tr>
+<tr><td><span class="tag act">Active</span></td><td class="addr">11367 Great Rock St</td><td>3/2.5</td><td>1,717</td><td>2023</td><td>0.10</td><td>2 det.</td><td>$430,000</td><td>$445,000</td><td><b></b></td><td>$259</td><td>83</td><td>Tenant</td><td class="note">Tenant-occupied, 83 days, no contract.</td></tr>
+
+  </tbody>
+ </table>
+ </div>
+</section>
+
+<section>
+ <h2><small>Valuation</small>Adjusted Comparable Sales</h2>
+ <p class="lead">The three closest matches to your home, adjusted for the differences a buyer or appraiser would account for. Positive adjustments mean your home is better on that feature.</p>
+ <div class="scroll">
+ <table class="adj">
+  <thead><tr><th></th><th>14017 Title Way</th><th>14095 Title Way</th><th>11025 Suspense Dr</th></tr></thead>
+  <tbody>
+   <tr><td>Status</td><td>Sold 10/30/2026</td><td>Sold 9/14/2026</td><td>Pending (list price)</td></tr>
+   <tr><td>Price</td><td>$410,000</td><td>$385,000</td><td>$404,000</td></tr>
+   <tr><td>Size (subject 1,755 sq ft, ~$100/sq ft)</td><td>1,717 &nbsp;+$3,800</td><td>1,628 &nbsp;+$12,700</td><td>1,636 &nbsp;+$11,900</td></tr>
+   <tr><td>Age / condition (subject 2024)</td><td>2020 &nbsp;+$6,000</td><td>2020 &nbsp;+$6,000</td><td>2017 &nbsp;+$8,000</td></tr>
+   <tr><td>Lot and screened patio</td><td>Similar, corner &nbsp;$0</td><td>0.08 ac &nbsp;+$5,000</td><td>0.07 ac &nbsp;+$5,000</td></tr>
+   <tr><td>Location / view</td><td>Pond and fireworks views &nbsp;&minus;$5,000</td><td>Interior &nbsp;$0</td><td>Same street &nbsp;$0</td></tr>
+   <tr><td>Flooring / updates</td><td>Tile 1st floor, remodeled shower &nbsp;&minus;$2,500</td><td>Tile throughout &nbsp;&minus;$3,000</td><td>Partial wood floors &nbsp;&minus;$2,000</td></tr>
+   <tr class="total"><td>Adjusted value</td><td>$412,300</td><td>$405,700</td><td>$426,900</td></tr>
+   <tr><td>Weight</td><td>50% (best match, most recent)</td><td>25%</td><td>25% (final price not yet known)</td></tr>
+  </tbody>
+ </table>
+ </div>
+ <div class="callout"><b>Indicated market value: about $414,000.</b> The pending sale on your own street will likely close below its $404,000 list price, which would pull the indicated value slightly lower, so we treat $410,000 to $415,000 as the realistic sale range and $419,900 as the right launch price.</div>
+</section>
+
+<section>
+ <h2><small>Days on Market</small>How Quickly Should It Sell?</h2>
+ <p class="lead">This is the clearest pattern in the neighborhood: homes priced correctly from day one went under contract in weeks. Homes that started high sat for months, cut their price, and still ended up in the same range.</p>
+ <div class="legend"><span><i style="background:#0C1D2F"></i>Priced at market from the start</span><span><i style="background:#B9BEC6"></i>Overpriced at launch, sat, then adjusted</span></div>
+ <div class="chart"><svg viewBox="0 0 760 384" role="img" aria-label="Days to contract by home"><line x1="170.0" x2="170.0" y1="6" y2="348" class="grid"/><text x="170.0" y="364" class="ax" text-anchor="middle">0</text><line x1="245.71428571428572" x2="245.71428571428572" y1="6" y2="348" class="grid"/><text x="245.71428571428572" y="364" class="ax" text-anchor="middle">60</text><line x1="321.42857142857144" x2="321.42857142857144" y1="6" y2="348" class="grid"/><text x="321.42857142857144" y="364" class="ax" text-anchor="middle">120</text><line x1="397.1428571428571" x2="397.1428571428571" y1="6" y2="348" class="grid"/><text x="397.1428571428571" y="364" class="ax" text-anchor="middle">180</text><line x1="472.85714285714283" x2="472.85714285714283" y1="6" y2="348" class="grid"/><text x="472.85714285714283" y="364" class="ax" text-anchor="middle">240</text><line x1="548.5714285714286" x2="548.5714285714286" y1="6" y2="348" class="grid"/><text x="548.5714285714286" y="364" class="ax" text-anchor="middle">300</text><line x1="624.2857142857142" x2="624.2857142857142" y1="6" y2="348" class="grid"/><text x="624.2857142857142" y="364" class="ax" text-anchor="middle">360</text><line x1="700.0" x2="700.0" y1="6" y2="348" class="grid"/><text x="700.0" y="364" class="ax" text-anchor="middle">420</text><g class="bar"><title>14017 Title Way: 6 days to contract. Original $429,900, final list $429,900, sold $410,000</title><rect x="10" y="7" width="750" height="32" fill="transparent"/><text x="160" y="27.0" text-anchor="end" class="lbl">14017 Title Way</text><path d="M170,10 h3.5714285714285836 q4,0 4,4 v18 q0,4 -4,4 h-3.5714285714285836 z" fill="#0C1D2F"/><text x="183.57142857142858" y="27.0" class="val">6 days</text></g><g class="bar"><title>10606 Words Dr: 17 days to contract. Original $435,000, final list $420,000, pending</title><rect x="10" y="43" width="750" height="32" fill="transparent"/><text x="160" y="63.0" text-anchor="end" class="lbl">10606 Words Dr</text><path d="M170,46 h17.452380952380963 q4,0 4,4 v18 q0,4 -4,4 h-17.452380952380963 z" fill="#0C1D2F"/><text x="197.45238095238096" y="63.0" class="val">17 days</text></g><g class="bar"><title>10607 Words Dr: 48 days to contract. Original $434,900, final list $434,900, sold $410,000</title><rect x="10" y="79" width="750" height="32" fill="transparent"/><text x="160" y="99.0" text-anchor="end" class="lbl">10607 Words Dr</text><path d="M170,82 h56.571428571428555 q4,0 4,4 v18 q0,4 -4,4 h-56.571428571428555 z" fill="#0C1D2F"/><text x="236.57142857142856" y="99.0" class="val">48 days</text></g><g class="bar"><title>11120 Suspense Dr: 55 days to contract. Original $409,900, final list $369,900, pending</title><rect x="10" y="115" width="750" height="32" fill="transparent"/><text x="160" y="135.0" text-anchor="end" class="lbl">11120 Suspense Dr</text><path d="M170,118 h65.4047619047619 q4,0 4,4 v18 q0,4 -4,4 h-65.4047619047619 z" fill="#B9BEC6"/><text x="245.4047619047619" y="135.0" class="val">55 days</text></g><g class="bar"><title>13946 Title Way: 61 days to contract. Original $438,000, final list $438,000, sold $420,000</title><rect x="10" y="151" width="750" height="32" fill="transparent"/><text x="160" y="171.0" text-anchor="end" class="lbl">13946 Title Way</text><path d="M170,154 h72.97619047619048 q4,0 4,4 v18 q0,4 -4,4 h-72.97619047619048 z" fill="#0C1D2F"/><text x="252.97619047619048" y="171.0" class="val">61 days</text></g><g class="bar"><title>11025 Suspense Dr: 145 days to contract. Original $435,000, final list $404,000, pending</title><rect x="10" y="187" width="750" height="32" fill="transparent"/><text x="160" y="207.0" text-anchor="end" class="lbl">11025 Suspense Dr</text><path d="M170,190 h178.97619047619048 q4,0 4,4 v18 q0,4 -4,4 h-178.97619047619048 z" fill="#B9BEC6"/><text x="358.9761904761905" y="207.0" class="val">145 days</text></g><g class="bar"><title>14095 Title Way: 180 days to contract. Original $340,000, final list $399,000, sold $385,000</title><rect x="10" y="223" width="750" height="32" fill="transparent"/><text x="160" y="243.0" text-anchor="end" class="lbl">14095 Title Way</text><path d="M170,226 h223.1428571428571 q4,0 4,4 v18 q0,4 -4,4 h-223.1428571428571 z" fill="#B9BEC6"/><text x="403.1428571428571" y="243.0" class="val">180 days</text></g><g class="bar"><title>10540 Tribute Dr: 389 days to contract. Original $435,000, final list $419,000, pending</title><rect x="10" y="259" width="750" height="32" fill="transparent"/><text x="160" y="279.0" text-anchor="end" class="lbl">10540 Tribute Dr</text><path d="M170,262 h486.8809523809524 q4,0 4,4 v18 q0,4 -4,4 h-486.8809523809524 z" fill="#B9BEC6"/><text x="666.8809523809524" y="279.0" class="val">389 days</text></g><g class="bar"><title>10534 Tribute Dr: 408 days to contract. Original $435,000, final list $419,000, pending</title><rect x="10" y="295" width="750" height="32" fill="transparent"/><text x="160" y="315.0" text-anchor="end" class="lbl">10534 Tribute Dr</text><path d="M170,298 h510.8571428571429 q4,0 4,4 v18 q0,4 -4,4 h-510.8571428571429 z" fill="#B9BEC6"/><text x="690.8571428571429" y="315.0" class="val">408 days</text></g><text x="435.0" y="384" class="ax" text-anchor="middle">Days from listing to contract</text></svg></div>
+ <div class="grid2" style="margin-top:10px">
+  <div class="callout" style="margin-top:0"><b>Priced right at launch:</b> 6, 17, 48 and 61 days to contract. Median of about <b>33 days</b>.</div>
+  <div class="callout" style="margin-top:0;border-left-color:#B9BEC6;background:#f3f4f6"><b>Chased the market:</b> 55 to 408 days to contract, most with price cuts of $16,000 to $40,000 along the way. Median of <b>180 days</b>.</div>
+ </div>
+ <h3>Projected timeline for your home</h3>
+ <ul class="clean">
+  <li><b>Vacant at $419,900:</b> 15 to 30 days to contract, then 30 to 45 days to close. The vacant corner unit at 14017 Title Way went under contract in 6 days.</li>
+  <li><b>Tenant in place at $414,900, sold to an investor:</b> 30 to 60 days to contract, then 30 to 45 days to close. The tenant-occupied 4 bedroom at 10606 Words Dr went under contract in 17 days once it was priced right, while the tenant-occupied homes on Tribute Dr that started at $435,000 took over a year.</li>
+  <li><b>At $429,900 or higher:</b> expect 90 to 180+ days and at least one price reduction, based on 11025 Suspense Dr, 10540 and 10534 Tribute Dr, and today's unsold actives.</li>
+ </ul>
+</section>
+
+<section>
+ <h2><small>Options</small>Pricing Scenarios</h2>
+ <p class="lead">Shown for a vacant sale. With a tenant in place, expect each price point to sell about $5,000 lower and take somewhat longer.</p>
+ <div class="scroll">
+ <table class="scen">
+  <thead><tr><th>List price</th><th>$/sq ft</th><th>Expected days to contract</th><th>Likely outcome</th><th>Assessment</th></tr></thead>
+  <tbody>
+   <tr><td><b>$434,900</b></td><td>$248</td><td>120 to 365+</td><td>Above every 3 bedroom sale in Storey Grove. Likely to follow the Tribute Dr pattern: long market time, price cuts, and a final price around $410K anyway.</td><td><span class="pill r">Not advised</span></td></tr>
+   <tr><td><b>$424,900</b></td><td>$242</td><td>60 to 120</td><td>Competes head to head with stale listings at $425K to $445K. Buyers will compare and wait.</td><td><span class="pill y">Possible, slower</span></td></tr>
+   <tr class="best"><td><b>$419,900</b></td><td>$239</td><td>20 to 45</td><td>Best value per sq ft among the actives, inside the band where contracts are happening. Expected sale $410K to $415K.</td><td><span class="pill g">Recommended</span></td></tr>
+   <tr><td><b>$409,900</b></td><td>$234</td><td>7 to 21</td><td>Aggressive. Likely strong investor interest and possible multiple offers, but may leave money on the table.</td><td><span class="pill g">Fastest sale</span></td></tr>
+  </tbody>
+ </table>
+ </div>
+</section>
+
+<section>
+ <h2><small>Strategy</small>Selling With a Tenant in Place</h2>
+ <p class="lead">Your current lease runs through October 2027. Because Verandah manages the property, we can coordinate every one of these options directly with the tenant.</p>
+ <div class="opts">
+  <div class="opt star">
+   <div class="tagline">Option 1, recommended first step</div>
+   <h4>Offer the home to the current tenant</h4>
+   <p>Give the tenant a short window (2 to 3 weeks) to purchase at market value before we list. No showings, no disruption, and the tenant already knows the home.</p>
+   <ul class="clean"><li>Fastest and smoothest path if they qualify</li><li>We can connect them with a lender right away</li><li>If they decline, nothing is lost</li></ul>
+  </div>
+  <div class="opt">
+   <div class="tagline">Option 2</div>
+   <h4>Sell to an investor with the lease in place</h4>
+   <p>List at $414,900 and market the home as a turnkey rental with income in place. Your current lease brings in $2,495 per month, in line with other tenant-occupied homes in Storey Grove ($2,500 to $2,600).</p>
+   <ul class="clean"><li>Rent keeps coming in while we market</li><li>Buyer pool is mostly investors and cash buyers</li><li>Showings need 24 hour notice</li></ul>
+  </div>
+  <div class="opt">
+   <div class="tagline">Option 3</div>
+   <h4>Mutual lease release, then sell vacant</h4>
+   <p>Negotiate an early move-out with the tenant (often with a relocation incentive), then list at $419,900 to the widest buyer pool, including FHA, VA and conventional owner-occupants.</p>
+   <ul class="clean"><li>Best chance at the top of the range</li><li>Lets us refresh, clean and stage</li><li>Costs: lost rent plus any incentive</li></ul>
+  </div>
+ </div>
+ <div class="callout"><b>Optional pre-listing improvement:</b> if the home becomes vacant, replacing the living and dining room carpet with tile or luxury vinyl to match the rest of the first floor would bring your home in line with the competition and photograph much better. With that update and a fresh clean, a list price of up to $424,900 would be defensible. We would not go higher, because the unsold listings at $425,000 to $445,000 show where buyers stop.</div>
+</section>
+
+<section>
+ <h2><small>Context</small>Today's Value vs. Your 2024 Purchase</h2>
+ <p>You purchased the home new from Lennar in September 2024 for $479,999, with $27,766 in builder-paid closing costs, an effective price of about $452,000. New construction pricing includes builder incentives and the premium of a brand new home. Since then, resale townhomes in Storey Grove have settled into a $385,000 to $420,000 range, and in this market buyers compare your home against resales, not against what Lennar charged in 2024. The good news is that your home is newer and larger than nearly everything it competes with, which positions it at the top of today's range.</p>
+</section>
+
+<section>
+ <h2><small>Estimate</small>Vacant vs. Tenant in Place: Estimated Proceeds</h2>
+ <p class="lead">Estimated at the midpoint of each expected sale range, before your mortgage payoff. Final figures will come from the title company.</p>
+ <table class="net">
+  <thead><tr><th>Item</th><th>Vacant, sold at $416,500</th><th>Tenant in place, sold at $407,500</th></tr></thead>
+  <tbody>
+   <tr><td>Total brokerage commission (5%, includes your 1% Verandah preferred client discount)</td><td>$20,825</td><td>$20,375</td></tr>
+   <tr><td>Transaction fee</td><td>$299</td><td>$299</td></tr>
+   <tr><td>Florida documentary stamps on the deed (0.70%)</td><td>$2,916</td><td>$2,852</td></tr>
+   <tr><td>Owner's title insurance (Florida promulgated rate)</td><td>$2,158</td><td>$2,112</td></tr>
+   <tr><td>Settlement, lien search, HOA estoppel and misc. (estimate)</td><td>$1,050</td><td>$1,050</td></tr>
+   <tr class="sub"><td>Proceeds before vacancy costs</td><td>$389,253</td><td>$380,811</td></tr>
+   <tr><td>Rent given up from move-out to closing (about 2.5 months at $2,495)</td><td>$6,238</td><td>$0</td></tr>
+   <tr><td>Utilities while vacant (about 2.5 months)</td><td>$500</td><td>$0</td></tr>
+   <tr><td>Tenant relocation incentive (estimate, negotiable)</td><td>$2,500</td><td>$0</td></tr>
+   <tr class="total"><td>Estimated proceeds before mortgage payoff</td><td>$379,015</td><td>$380,811</td></tr>
+  </tbody>
+ </table>
+ <div class="grid2" style="margin-top:16px">
+  <div class="callout" style="margin-top:0"><b>Vacant:</b> the higher sale price covers nearly all of the lost rent and the move-out incentive, leaving the two options within about $1,800 of each other. You gain a faster sale, the widest pool of buyers, and fewer things that can go wrong (no tenant access issues, no lease for the buyer to review). If the tenant agrees to leave with little or no incentive, the vacant sale comes out ahead.</div>
+  <div class="callout" style="margin-top:0;border-left-color:var(--navy2);background:#eef1f5"><b>Tenant in place:</b> rent keeps coming in the entire time the home is on the market and there is no move-out to negotiate. The trade-off is a smaller buyer pool, a longer timeline, and showings that depend on the tenant's cooperation.</div>
+ </div>
+ <p class="disc">Not included: mortgage payoff, prorated property taxes and HOA dues, and any repair credits. Your mortgage and HOA payments continue in both scenarios until closing. With a tenant in place, the tenant's security deposit and prorated rent transfer to the buyer at closing. Rent reflects the current lease of $2,495 per month.</p>
+</section>
+
+
+<section>
+ <h2><small>Next Steps</small>How We Move Forward</h2>
+ <ol class="steps">
+  <li>Review this analysis together and agree on the strategy and price.</li>
+  <li>Present a purchase offer opportunity to the current tenant with a 2 to 3 week response window.</li>
+  <li>If the tenant passes, decide between selling with the lease in place or a mutual lease release.</li>
+  <li>Schedule professional photography and coordinate showing access with the tenant (24 hour notice).</li>
+  <li>Launch at $419,900 vacant (or $414,900 with the tenant in place) and review buyer feedback and showing activity every week. If we have no offer within 21 days, we meet to reassess.</li>
+ </ol>
+</section>
+
+<footer class="contact">
+ <div><div class="nm">Rebeca Lima</div><div class="ti">Realtor&reg; | Verandah Properties LLC</div></div>
+ <div class="bar"></div>
+ <div class="ph">Cell &amp; WhatsApp: +1 (407) 800-5654<div class="br">Serving Orlando, Winter Garden, Kissimmee, Lake Nona and Central Florida</div></div>
+</footer>
+<p class="disc">This is an opinion of value or Comparative Market Analysis and should not be considered an appraisal. Data from Stellar MLS as of December 2, 2026, for Storey Grove townhome listings that were active, pending, or sold within the last 180 days. Information is deemed reliable but not guaranteed. Adjustment amounts are broker estimates. Estimated proceeds are approximate and for discussion purposes only.</p>
+
+</div>
+</body>
+</html>
